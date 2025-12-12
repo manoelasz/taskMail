@@ -1,0 +1,30 @@
+/* eslint-disable no-undef */
+/** @type {import('ts-jest').JestConfigWithTsJest} */
+module.exports = {
+  testEnvironment: "node",
+  clearMocks: true,
+  collectCoverage: true,
+  coverageDirectory: "coverage",
+  coverageProvider: "v8",
+  preset: "ts-jest",
+  testMatch: ["**/*.test.ts"],
+  transform: { "^.+\\.ts?$": "ts-jest" },
+  transformIgnorePatterns: ["<rootDir>/node_modules/"],
+  setupFiles: ["<rootDir>/src/tests/setup.ts"],
+  setupFilesAfterEnv: ["<rootDir>/src/tests/singleton.ts"],
+  moduleNameMapper: {
+    "^@database/(.*)$": "<rootDir>/src/database/$1",
+    "^@config/(.*)$": "<rootDir>/src/config/$1",
+    "^@schemas/(.*)$": "<rootDir>/src/application/schemas/$1",
+    "^@middlewares/(.*)$": "<rootDir>/src/application/middlewares/$1",
+    "^@models/(.*)$": "<rootDir>/src/core/models/$1",
+    "^@routes/(.*)$": "<rootDir>/src/application/routes/$1",
+    "^@controllers/(.*)$": "<rootDir>/src/application/controllers/$1",
+    "^@services/(.*)$": "<rootDir>/src/application/services/$1",
+    "^@application/(.*)$": "<rootDir>/src/application/$1",
+    "^@infrastructure/(.*)$": "<rootDir>/src/infrastructure/$1",
+    "^@@types/(.*)$": "<rootDir>/src/@types/$1",
+    "^@base/(.*)$": "<rootDir>/src/$1",
+    "^@root/(.*)$": "<rootDir>/$1",
+  },
+};

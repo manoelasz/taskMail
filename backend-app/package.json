@@ -1,0 +1,86 @@
+{
+  "name": "app-template",
+  "version": "1.0.0",
+  "description": "template para aplicações node",
+  "main": "dist/index.ts",
+  "scripts": {
+    "lint": "eslint --ext .ts src --fix --config .eslintrc.json",
+    "dev": "nodemon",
+    "start": "pm2 start --attach dist/application/http/index.prod.js",
+    "test": "jest"
+  },
+  "nodemonConfig": {
+    "ignore": [
+      "**/*.test.ts",
+      "**/*.spec.ts",
+      ".git",
+      "node_modules"
+    ],
+    "watch": [
+      "src"
+    ],
+    "exec": "npx ts-node -r tsconfig-paths/register ./src/application/http/server.ts",
+    "ext": "ts, js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ATGroup-Brasil/app-template.git"
+  },
+  "author": "AT Software Solutions",
+  "license": "ISC",
+  "_moduleAliases": {
+    "@config": "dist/config",
+    "@schemas": "dist/application/schemas",
+    "@middlewares": "dist/application/middlewares",
+    "@models": "dist/application/models",
+    "@routes": "dist/application/routes",
+    "@controllers": "dist/application/controllers",
+    "@services": "dist/application/services",
+    "@repositories": "dist/application/repositories",
+    "@database": "dist/database",
+    "@application": "dist/application",
+    "@infrastructure": "dist/infrastructure",
+    "@@types": "dist/@types",
+    "@base": "dist",
+    "@root": "."
+  },
+  "devDependencies": {
+    "@jest/globals": "29.7.0",
+    "@types/jest": "29.5.12",
+    "@types/node": "20.11.30",
+    "@types/swagger-ui-express": "4.1.6",
+    "@typescript-eslint/eslint-plugin": "7.4.0",
+    "@typescript-eslint/parser": "7.4.0",
+    "eslint": "8.57.0",
+    "eslint-plugin-sonarjs": "0.25.0",
+    "jest": "29.7.0",
+    "jest-mock-extended": "3.0.7",
+    "nodemon": "3.1.0",
+    "ts-jest": "29.1.5",
+    "typescript": "5.4.3"
+  },
+  "dependencies": {
+    "@prisma/client": "5.11.0",
+    "@types/cors": "2.8.17",
+    "@types/express": "4.17.21",
+    "@types/express-session": "1.18.0",
+    "@types/http-errors": "2.0.4",
+    "@types/module-alias": "2.0.4",
+    "@types/redis": "4.0.11",
+    "@types/supertest": "6.0.2",
+    "chalk": "5.3.0",
+    "cors": "2.8.5",
+    "dotenv": "16.4.5",
+    "express": "4.19.2",
+    "express-session": "1.18.0",
+    "http-errors": "2.0.0",
+    "module-alias": "2.2.3",
+    "pm2": "5.3.1",
+    "prisma": "5.11.0",
+    "redis": "4.6.13",
+    "supertest": "7.0.0",
+    "swagger-ui-express": "5.0.1",
+    "tsconfig-paths": "4.2.0",
+    "zod": "3.22.4"
+  }
+}
